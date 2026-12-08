@@ -6,15 +6,16 @@ import { BiLogOut } from "react-icons/bi";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { userLogout } from "@/redux/auth/auth-action";
 import { closeMobileSidebar } from "@/redux/ui/ui-slice";
-import { MdDashboard, MdBuild, MdOutlineMessage, MdOutlineShoppingBag, MdPeople } from "react-icons/md";
+import { MdDashboard, MdBuild, MdOutlineMessage, MdOutlineShoppingBag,MdSmartphone,MdViewCarousel, MdPeople } from "react-icons/md";
 const menuItems = [
   { title: "Dashboard", path: "/dashboard", Icon: MdDashboard },
-   { title: "Second Hand Mobile", path: "/Second-hand-mobiles", Icon: MdOutlineShoppingBag },
-  { title: "Repairs", path: "/repairs", Icon: MdBuild },
+   { title: "Second Hand Mobile", path: "/Second-hand-mobiles", Icon: MdSmartphone },
+   { title: "Repairs", path: "/repairs", Icon: MdBuild },
+   { title: "Banners", path: "/banners", Icon: MdViewCarousel },
   { title: "Users", path: "/users", Icon: MdPeople },
   { title: "Products", path: "/products", Icon: MdOutlineShoppingBag },
   { title: "Messages", path: "/messages", Icon: MdOutlineMessage },
-   { title: "Banners", path: "/banners", Icon: MdOutlineMessage },
+   
 ];
 
 const Sidebar: React.FC = () => {
