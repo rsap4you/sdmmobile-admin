@@ -9,6 +9,7 @@ import { closeMobileSidebar } from "@/redux/ui/ui-slice";
 import { MdDashboard, MdBuild, MdOutlineMessage, MdOutlineShoppingBag, MdPeople } from "react-icons/md";
 const menuItems = [
   { title: "Dashboard", path: "/dashboard", Icon: MdDashboard },
+   { title: "Second Hand Mobile", path: "/Second-hand-mobiles", Icon: MdOutlineShoppingBag },
   { title: "Repairs", path: "/repairs", Icon: MdBuild },
   { title: "Users", path: "/users", Icon: MdPeople },
   { title: "Products", path: "/products", Icon: MdOutlineShoppingBag },
