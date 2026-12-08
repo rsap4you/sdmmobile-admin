@@ -382,13 +382,28 @@
   z-index: -1;
 }
 
+
 .simplebar-track {
-  z-index: 1;
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-  overflow: hidden;
+  &.simplebar-horizontal {
+    left: 0;
+    height: 11px;
+
+    .simplebar-scrollbar {
+      right: auto;
+      left: 0;
+      top: 2px;
+      height: 7px;
+      min-height: 0;
+      min-width: 10px;
+      width: auto;
+
+      &:before {
+        height: 100%;
+        left: 2px;
+        right: 2px;
+      }
+    }
+  }
 }
 
 [data-simplebar].simplebar-dragging {

@@ -193,18 +193,19 @@
     }
   }
 
-  .pc-h-dropdown {
-    .ti-circle {
-      font-size: 7px;
-      vertical-align: middle;
-    }
+ 
+.pc-h-dropdown {
+  .ti-circle {
+    font-size: 7px;
+    vertical-align: middle;
+  }
+
+  & {
     transform: none !important;
     top: 100% !important;
-    &.dropdown-menu-end {
-      right: 0 !important;
-      left: auto !important;
-    }
   }
+}
+
 
   .pc-level-menu {
     position: relative;

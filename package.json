@@ -6,7 +6,7 @@
     "dev": "next dev --turbopack -p 3001",
     "build": "next build",
     "start": "next start -p 3001",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -19,6 +19,7 @@
     "@tanstack/react-query-next-experimental": "^5.91.0",
     "axios": "^1.13.2",
     "bootstrap": "^5.3.8",
+    "dotenv": "^18.0.10",
     "formik": "^2.4.9",
     "next": "^16.4.2",
     "react": "^19.2.3",
@@ -28,7 +29,6 @@
     "react-icons": "^5.5.0",
     "react-redux": "^9.2.0",
     "redux-persist": "^6.0.0",
-    "sass": "^1.97.0",
     "yup": "^1.7.1"
   },
   "devDependencies": {
@@ -37,10 +37,11 @@
     "@types/node": "^25",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9.39.2",
-    "eslint-config-next": "^14.2.35",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
     "eslint-plugin-react": "^7.37.5",
     "globals": "^16.5.0",
+    "sass": "^1.77.8",
     "typescript": "^5",
     "typescript-eslint": "^8.50.0"
   }

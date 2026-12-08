@@ -13,6 +13,7 @@ const menuItems = [
   { title: "Users", path: "/users", Icon: MdPeople },
   { title: "Products", path: "/products", Icon: MdOutlineShoppingBag },
   { title: "Messages", path: "/messages", Icon: MdOutlineMessage },
+   { title: "Banners", path: "/banners", Icon: MdOutlineMessage },
 ];
 
 const Sidebar: React.FC = () => {
