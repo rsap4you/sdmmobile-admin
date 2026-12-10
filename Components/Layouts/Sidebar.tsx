@@ -6,17 +6,21 @@ import { BiLogOut } from "react-icons/bi";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { userLogout } from "@/redux/auth/auth-action";
 import { closeMobileSidebar } from "@/redux/ui/ui-slice";
-import { MdDashboard, MdBuild, MdOutlineMessage, MdOutlineShoppingBag,MdSmartphone,MdViewCarousel, MdPeople } from "react-icons/md";
+import {
+  MdDashboard, MdBuild, MdOutlineMessage, MdOutlineShoppingBag, MdSmartphone, MdViewCarousel, MdPeople, MdLocalOffer,
+  MdContactMail,
+} from "react-icons/md";
 const menuItems = [
   { title: "Dashboard", path: "/dashboard", Icon: MdDashboard },
-   { title: "Second Hand Mobile", path: "/Second-hand-mobiles", Icon: MdSmartphone },
-     { title: "Offers & Discount", path: "/Offers", Icon: MdSmartphone },
-   { title: "Repairs", path: "/repairs", Icon: MdBuild },
-   { title: "Banners", path: "/banners", Icon: MdViewCarousel },
   { title: "Users", path: "/users", Icon: MdPeople },
+  { title: "Offers & Discount", path: "/Offers", Icon: MdLocalOffer },
+  { title: "Second Hand Mobile", path: "/Second-hand-mobiles", Icon: MdSmartphone },
+  { title: "Repairs", path: "/repairs", Icon: MdBuild },
+  { title: "Banners", path: "/banners", Icon: MdViewCarousel },
   { title: "Products", path: "/products", Icon: MdOutlineShoppingBag },
   { title: "Messages", path: "/messages", Icon: MdOutlineMessage },
-   
+  { title: "Contact Us", path: "/ContactUs", Icon: MdContactMail },
+
 ];
 
 const Sidebar: React.FC = () => {
@@ -30,9 +34,8 @@ const Sidebar: React.FC = () => {
 
   return (
     <nav
-      className={`pc-sidebar pc-trigger${sidebarCollapsed ? " pc-sidebar-hide" : ""}${
-        mobileSidebar ? " mob-sidebar-active" : ""
-      }`}
+      className={`pc-sidebar pc-trigger${sidebarCollapsed ? " pc-sidebar-hide" : ""}${mobileSidebar ? " mob-sidebar-active" : ""
+        }`}
     >
       <div className="navbar-wrapper">
         <div className="m-header">
