@@ -3,6 +3,7 @@
 
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+
 import {
   Box,
   IconButton,
@@ -12,6 +13,8 @@ import {
 } from "@mui/material";
 
 import DeleteIcon from "@mui/icons-material/Delete";
+import EditIcon from "@mui/icons-material/Edit";
+
 import type { GridColDef } from "@mui/x-data-grid";
 
 import Breadcrumb from "../Layouts/Breadcrumb";
@@ -37,6 +40,7 @@ const breadcrumbData = [
 const Banners = () => {
   const [q, setQ] = useState("");
   const [adding, setAdding] = useState(false);
+  const [editing, setEditing] = useState<any>(null);
 
   const { data, isPending, refetch } = useQuery({
     queryKey: ["banners"],
@@ -49,39 +53,59 @@ const Banners = () => {
 
   const rows = text
     ? all.filter((b) =>
-        `${b.title} ${b.description} ${b.position}`
+        `${b.title || ""} ${b.description || ""} ${b.position || ""}`
           .toLowerCase()
           .includes(text)
       )
     : all;
 
-  const toggleStatus = async (row: any, isActive: boolean) => {
-    const res = await apiPatch(
-      `${API_BANNERS}/${row._id}`,
-      { isActive }
-    );
-
-    if (res) {
-      ShowToast(
-        `${row.title}: ${isActive ? "Active" : "Inactive"}`,
-        "success"
+  // ACTIVE / INACTIVE
+  const toggleStatus = async (
+    row: any,
+    isActive: boolean
+  ) => {
+    try {
+      const res = await apiPatch(
+        `${API_BANNERS}/${row._id}`,
+        { isActive }
       );
-      refetch();
+
+      if (res) {
+        ShowToast(
+          `${row.title}: ${isActive ? "Active" : "Inactive"}`,
+          "success"
+        );
+
+        refetch();
+      }
+    } catch (error) {
+      console.error(error);
+      ShowToast("Unable to update banner status", "error");
     }
   };
 
+  // DELETE BANNER
   const remove = async (row: any) => {
     if (
       !window.confirm(
         `Delete "${row.title}"? This cannot be undone.`
       )
-    ) return;
+    ) {
+      return;
+    }
 
-    const res = await apiDelete(`${API_BANNERS}/${row._id}`);
+    try {
+      const res = await apiDelete(
+        `${API_BANNERS}/${row._id}`
+      );
 
-    if (res) {
-      ShowToast("Banner deleted successfully", "success");
-      refetch();
+      if (res) {
+        ShowToast("Banner deleted successfully", "success");
+        refetch();
+      }
+    } catch (error) {
+      console.error(error);
+      ShowToast("Unable to delete banner", "error");
     }
   };
 
@@ -125,11 +149,15 @@ const Banners = () => {
     {
       field: "video_url",
       headerName: "Video",
-      width: 100,
+      width: 110,
       sortable: false,
       renderCell: (p) =>
         p.value ? (
-          <a href={p.value} target="_blank" rel="noreferrer">
+          <a
+            href={p.value}
+            target="_blank"
+            rel="noreferrer"
+          >
             View video
           </a>
         ) : (
@@ -159,23 +187,34 @@ const Banners = () => {
       field: "createdAt",
       headerName: "Added",
       width: 170,
-      valueFormatter: (v: string) => fmtDate(v),
+      valueFormatter: (v: any) => fmtDate(v),
     },
     {
       field: "actions",
       headerName: "Actions",
-      width: 90,
+      width: 120,
       sortable: false,
       filterable: false,
       renderCell: (p) => (
-        <Tooltip title="Delete">
-          <IconButton
-            color="error"
-            onClick={() => remove(p.row)}
-          >
-            <DeleteIcon />
-          </IconButton>
-        </Tooltip>
+        <Box display="flex" gap={1}>
+          <Tooltip title="Edit banner">
+            <IconButton
+              color="primary"
+              onClick={() => setEditing(p.row)}
+            >
+              <EditIcon />
+            </IconButton>
+          </Tooltip>
+
+          <Tooltip title="Delete banner">
+            <IconButton
+              color="error"
+              onClick={() => remove(p.row)}
+            >
+              <DeleteIcon />
+            </IconButton>
+          </Tooltip>
+        </Box>
       ),
     },
   ];
@@ -193,7 +232,10 @@ const Banners = () => {
           gap={2}
           mb={2}
         >
-          <Typography variant="h5" sx={{ fontWeight: "bold" }}>
+          <Typography
+            variant="h5"
+            sx={{ fontWeight: "bold" }}
+          >
             Banners
           </Typography>
 
@@ -212,11 +254,24 @@ const Banners = () => {
         />
       </Box>
 
+      {/* ADD BANNER */}
       {adding && (
         <Add
           onClose={() => setAdding(false)}
           onSaved={() => {
             setAdding(false);
+            refetch();
+          }}
+        />
+      )}
+
+      {/* EDIT BANNER */}
+      {editing && (
+        <Add
+          initialData={editing}
+          onClose={() => setEditing(null)}
+          onSaved={() => {
+            setEditing(null);
             refetch();
           }}
         />

@@ -4,20 +4,60 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Modal } from "react-bootstrap";
 import ShowToast from "../Common/ShowToast";
-import { apiPostForm } from "@/utils/endpoints/common";
+import {
+  apiPostForm,
+  apiPatchForm,
+} from "@/utils/endpoints/common";
 import { API_BANNERS } from "@/utils/api/APIConstant";
 
 const MAX_BYTES = 3 * 1024 * 1024;
 const OK_TYPE = /^image\/(jpeg|png|webp)$/;
 
-export default function Add({ onClose, onSaved }: any) {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [imageUrl, setImageUrl] = useState("");
-  const [videoUrl, setVideoUrl] = useState("");
-  const [buttonText, setButtonText] = useState("");
-  const [buttonUrl, setButtonUrl] = useState("");
-  const [position, setPosition] = useState("Home");
+type Banner = {
+  _id: string;
+  title?: string;
+  description?: string;
+  image_url?: string;
+  image?: string;
+  video_url?: string;
+  button_text?: string;
+  button_url?: string;
+  position?: string;
+  isActive?: boolean;
+};
+
+type Props = {
+  onClose: () => void;
+  onSaved: () => void;
+  initialData?: Banner | null;
+};
+
+export default function Add({
+  onClose,
+  onSaved,
+  initialData = null,
+}: Props) {
+  const isEdit = Boolean(initialData?._id);
+
+  const [title, setTitle] = useState(initialData?.title || "");
+  const [description, setDescription] = useState(
+    initialData?.description || ""
+  );
+  const [imageUrl, setImageUrl] = useState(
+    initialData?.image_url || initialData?.image || ""
+  );
+  const [videoUrl, setVideoUrl] = useState(
+    initialData?.video_url || ""
+  );
+  const [buttonText, setButtonText] = useState(
+    initialData?.button_text || ""
+  );
+  const [buttonUrl, setButtonUrl] = useState(
+    initialData?.button_url || ""
+  );
+  const [position, setPosition] = useState(
+    initialData?.position || "Home"
+  );
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -33,19 +73,24 @@ export default function Add({ onClose, onSaved }: any) {
     };
   }, [preview]);
 
+  const currentImage = preview || imageUrl;
+
   const pick = (e: React.ChangeEvent<HTMLInputElement>) => {
     setError("");
+
     const f = e.target.files?.[0];
     e.target.value = "";
 
     if (!f) return;
 
     if (!OK_TYPE.test(f.type)) {
-      return setError("Only JPG, PNG or WebP images are allowed.");
+      setError("Only JPG, PNG or WebP images are allowed.");
+      return;
     }
 
     if (f.size > MAX_BYTES) {
-      return setError("Image must be under 3 MB.");
+      setError("Image must be under 3 MB.");
+      return;
     }
 
     setFile(f);
@@ -57,11 +102,13 @@ export default function Add({ onClose, onSaved }: any) {
     setError("");
 
     if (!title.trim()) {
-      return setError("Enter banner title.");
+      setError("Enter banner title.");
+      return;
     }
 
     if (!file && !imageUrl.trim() && !videoUrl.trim()) {
-      return setError("Upload an image or enter an image/video URL.");
+      setError("Upload an image or enter an image/video URL.");
+      return;
     }
 
     const fd = new FormData();
@@ -74,19 +121,39 @@ export default function Add({ onClose, onSaved }: any) {
     fd.append("button_url", buttonUrl.trim());
     fd.append("position", position);
 
-    if (file) fd.append("image", file);
+    if (file) {
+      fd.append("image", file);
+    }
 
     setBusy(true);
 
     try {
-      const res = await apiPostForm(API_BANNERS, fd);
+      const res = isEdit
+        ? await apiPatchForm(
+            `${API_BANNERS}/${initialData!._id}`,
+            fd
+          )
+        : await apiPostForm(API_BANNERS, fd);
 
       if (res) {
-        ShowToast("Banner added successfully", "success");
+        ShowToast(
+          isEdit
+            ? "Banner updated successfully"
+            : "Banner added successfully",
+          "success"
+        );
+
         onSaved();
+      } else {
+        setError("Unable to save banner. Please try again.");
       }
-    } catch {
-      setError("Something went wrong. Please try again.");
+    } catch (err: any) {
+      console.error("Banner save error:", err);
+      setError(
+        err?.response?.data?.message ||
+        err?.message ||
+        "Something went wrong. Please try again."
+      );
     } finally {
       setBusy(false);
     }
@@ -96,12 +163,14 @@ export default function Add({ onClose, onSaved }: any) {
     <Modal show onHide={onClose} centered size="lg">
       <form onSubmit={submit}>
         <Modal.Header closeButton>
-          <Modal.Title>Add banner</Modal.Title>
+          <Modal.Title>
+            {isEdit ? "Edit banner" : "Add banner"}
+          </Modal.Title>
         </Modal.Header>
 
         <Modal.Body>
           <div className="mb-3">
-            <label className="form-label">Banner title</label>
+            <label className="form-label">Banner title *</label>
             <input
               className="form-control"
               value={title}
@@ -136,7 +205,7 @@ export default function Add({ onClose, onSaved }: any) {
 
           <div className="mb-3">
             <label className="form-label">
-              Upload image (optional, max 3 MB)
+              {isEdit ? "Replace image" : "Upload image"} (Max 3 MB)
             </label>
             <input
               type="file"
@@ -146,25 +215,33 @@ export default function Add({ onClose, onSaved }: any) {
             />
           </div>
 
-          {preview && (
+          {currentImage && (
             <div className="mb-3">
+              <label className="form-label">Image preview</label>
+
               <img
-                src={preview}
-                alt="Preview"
+                src={currentImage}
+                alt="Banner preview"
+                onError={() => setError("Unable to load image preview.")}
                 style={{
                   width: "100%",
-                  maxHeight: 180,
-                  objectFit: "cover",
+                  maxHeight: 220,
+                  objectFit: "contain",
+                  background: "#f5f5f5",
                   borderRadius: 8,
+                  padding: 5,
                 }}
               />
-              <button
-                type="button"
-                className="btn btn-sm btn-light mt-2"
-                onClick={() => setFile(null)}
-              >
-                Remove image
-              </button>
+
+              {file && (
+                <button
+                  type="button"
+                  className="btn btn-sm btn-light mt-2"
+                  onClick={() => setFile(null)}
+                >
+                  Remove new image
+                </button>
+              )}
             </div>
           )}
 
@@ -210,7 +287,7 @@ export default function Add({ onClose, onSaved }: any) {
               onChange={(e) => setPosition(e.target.value)}
             >
               <option value="Home">Home</option>
-              <option value="Contact">Repair</option>
+              <option value="Repair">Repair</option>
               <option value="About">About</option>
               <option value="Products">Products</option>
               <option value="Contact">Contact</option>
@@ -218,7 +295,9 @@ export default function Add({ onClose, onSaved }: any) {
           </div>
 
           {error && (
-            <div className="alert alert-danger py-2">{error}</div>
+            <div className="alert alert-danger py-2">
+              {error}
+            </div>
           )}
         </Modal.Body>
 
@@ -227,15 +306,21 @@ export default function Add({ onClose, onSaved }: any) {
             type="button"
             className="btn btn-light"
             onClick={onClose}
+            disabled={busy}
           >
             Cancel
           </button>
 
           <button
+            type="submit"
             className="btn btn-primary"
             disabled={busy}
           >
-            {busy ? "Saving..." : "Add banner"}
+            {busy
+              ? "Saving..."
+              : isEdit
+              ? "Update banner"
+              : "Add banner"}
           </button>
         </Modal.Footer>
       </form>
