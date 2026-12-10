@@ -210,6 +210,7 @@ export default function Add({ onClose, onSaved }: any) {
               onChange={(e) => setPosition(e.target.value)}
             >
               <option value="Home">Home</option>
+              <option value="Contact">Repair</option>
               <option value="About">About</option>
               <option value="Products">Products</option>
               <option value="Contact">Contact</option>
