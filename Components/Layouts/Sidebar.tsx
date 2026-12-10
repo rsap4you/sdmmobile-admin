@@ -10,6 +10,7 @@ import { MdDashboard, MdBuild, MdOutlineMessage, MdOutlineShoppingBag,MdSmartpho
 const menuItems = [
   { title: "Dashboard", path: "/dashboard", Icon: MdDashboard },
    { title: "Second Hand Mobile", path: "/Second-hand-mobiles", Icon: MdSmartphone },
+     { title: "Offers & Discount", path: "/Offers", Icon: MdSmartphone },
    { title: "Repairs", path: "/repairs", Icon: MdBuild },
    { title: "Banners", path: "/banners", Icon: MdViewCarousel },
   { title: "Users", path: "/users", Icon: MdPeople },
