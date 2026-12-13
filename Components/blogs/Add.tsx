@@ -7,6 +7,7 @@ import { API_BLOGS } from "@/utils/api/APIConstant";
 
 const MAX_BYTES = 3 * 1024 * 1024;
 const OK_TYPE = /^image\/(jpeg|png|webp)$/;
+const NEEDS_THUMB = /instagram\.com|facebook\.com|fb\.watch/i;
 
 export default function Add({ onClose, onSaved, editData }: any) {
   const [title, setTitle] = useState(editData?.title || "");
@@ -16,6 +17,10 @@ export default function Add({ onClose, onSaved, editData }: any) {
   const [thumb, setThumb] = useState<File | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  // Instagram / Facebook link with no thumbnail yet
+  const showThumbHint =
+    NEEDS_THUMB.test(url) && !thumb && !editData?.thumbnail;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -133,6 +138,15 @@ export default function Add({ onClose, onSaved, editData }: any) {
               accept="image/jpeg,image/png,image/webp"
               onChange={(e) => setThumb(e.target.files?.[0] || null)}
             />
+
+            {/* Hint for Instagram / Facebook links */}
+            {showThumbHint && (
+              <small className="text-muted d-block mt-1">
+                Instagram/Facebook: we will try to fetch the thumbnail
+                automatically. If it doesn't show on the website, upload one
+                here.
+              </small>
+            )}
           </div>
 
           <div className="form-check">
