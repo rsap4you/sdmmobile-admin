@@ -1,7 +1,7 @@
-import Blogs from "@/Components/blogs/page";
+import Banner from "@/Components/Posts/Page";
 
-export const metadata = { title: "Blogs | SDM Admin" };
+export const metadata = { title: "Banner | SDM Admin" };
 
 export default function Page() {
-  return <Blogs />;
+  return <Banner />;
 }
