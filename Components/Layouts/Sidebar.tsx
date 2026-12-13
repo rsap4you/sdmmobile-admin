@@ -8,7 +8,7 @@ import { userLogout } from "@/redux/auth/auth-action";
 import { closeMobileSidebar } from "@/redux/ui/ui-slice";
 import {
   MdDashboard, MdBuild, MdOutlineMessage, MdOutlineShoppingBag, MdSmartphone, MdViewCarousel, MdPeople, MdLocalOffer,
-  MdContactMail,
+  MdContactMail,MdArticle,
 } from "react-icons/md";
 const menuItems = [
   { title: "Dashboard", path: "/dashboard", Icon: MdDashboard },
@@ -19,6 +19,7 @@ const menuItems = [
   { title: "Banners", path: "/banners", Icon: MdViewCarousel },
   { title: "Products", path: "/products", Icon: MdOutlineShoppingBag },
   { title: "Messages", path: "/messages", Icon: MdOutlineMessage },
+  { title: "Blogs", path: "/blogs", Icon: MdArticle },
   { title: "Contact Us", path: "/ContactUs", Icon: MdContactMail },
 
 ];

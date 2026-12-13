@@ -7,3 +7,5 @@ export const API_USERS = "/admin/users";
 export const API_BANNERS = "/admin/banners";
 export const API_SECOND_HAND = "/admin/second-hand-mobiles";
 export const API_OFFERS = "/admin/offers";
+export const API_BLOGS = "/admin/blogs";
+export const API_BLOGS_PUBLIC = "/blogs";
