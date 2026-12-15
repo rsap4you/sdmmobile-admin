@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
@@ -75,10 +74,7 @@ export default function Add({ onClose, onSaved, editData }: any) {
       return;
     }
 
-    if (!file && !imageUrl.trim() && !videoUrl.trim()) {
-      setError("Upload an image or enter an image/video URL.");
-      return;
-    }
+    // Image and video are optional, so no extra validation here.
 
     const fd = new FormData();
 
@@ -144,9 +140,7 @@ export default function Add({ onClose, onSaved, editData }: any) {
           </div>
 
           <div className="mb-3">
-            <label className="form-label">
-              Description
-            </label>
+            <label className="form-label">Description</label>
             <textarea
               className="form-control"
               rows={3}
@@ -157,9 +151,7 @@ export default function Add({ onClose, onSaved, editData }: any) {
           </div>
 
           <div className="mb-3">
-            <label className="form-label">
-              Discount
-            </label>
+            <label className="form-label">Discount</label>
             <input
               className="form-control"
               placeholder="Flat 10% OFF / ₹500 OFF / FREE Combo"
@@ -185,7 +177,7 @@ export default function Add({ onClose, onSaved, editData }: any) {
 
           <div className="mb-3">
             <label className="form-label">
-              Upload Image (max 3 MB)
+              Upload Image (optional, max 3 MB)
             </label>
             <input
               type="file"
@@ -197,9 +189,7 @@ export default function Add({ onClose, onSaved, editData }: any) {
 
           {editData?.image_url && !file && (
             <div className="mb-3">
-              <label className="form-label">
-                Current Image
-              </label>
+              <label className="form-label">Current Image</label>
               <div>
                 <img
                   src={editData.image_url}
